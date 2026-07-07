@@ -1,0 +1,16 @@
+[Unit]
+Description=Fraud Detection Backend (FastAPI + Gunicorn)
+After=network.target
+
+[Service]
+WorkingDirectory=/opt/fraud-detection-backend
+EnvironmentFile=/opt/fraud-detection-backend/.env
+ExecStart=/usr/bin/gunicorn app.main:app -w 4 -k uvicorn.workers.UvicornWorker --bind 127.0.0.1:8000
+Restart=on-failure
+RestartSec=5s
+User=www-data
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
